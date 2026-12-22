@@ -1,0 +1,24 @@
+{
+  "name": "shiguang-todo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "拾光清单：一个本地优先的轻量待办 Web 应用，用于验证 AI 原生软件工程工作流。",
+  "author": "electric-cat-sleeping",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "check": "npm run test && npm run build"
+  },
+  "devDependencies": {
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2"
+  }
+}
