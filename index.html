@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="auto">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="拾光清单：一个本地优先的轻量待办应用，把今天安放好。"
+    />
+    <meta name="theme-color" content="#f4efe4" />
+    <title>拾光清单 · 把今天安放好</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body>
+    <a class="skip-link" href="#task-list">跳到任务列表</a>
+
+    <div class="ambient" aria-hidden="true">
+      <span class="ambient__orb ambient__orb--sun"></span>
+      <span class="ambient__orb ambient__orb--sage"></span>
+      <span class="ambient__ring"></span>
+    </div>
+
+    <div class="app-frame">
+      <aside class="sidebar">
+        <header class="brand">
+          <span class="brand__mark" aria-hidden="true">
+            <svg viewBox="0 0 48 48" role="presentation">
+              <circle cx="24" cy="24" r="6.5" fill="currentColor" />
+              <path
+                d="M24 10.5v5M24 32.5v5M10.5 24h5M32.5 24h5M14.6 14.6l3.5 3.5M29.9 29.9l3.5 3.5M33.4 14.6l-3.5 3.5M18.1 29.9l-3.5 3.5"
+                fill="none"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-width="1.8"
+              />
+              <path
+                d="M9 38.5h30"
+                fill="none"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-width="1.6"
+                opacity=".75"
+              />
+            </svg>
+          </span>
+          <span class="brand__text">
+            <span class="brand__name">拾光</span>
+            <span class="brand__caption">清 单</span>
+          </span>
+          <button class="icon-button theme-toggle" id="theme-toggle" type="button" aria-label="切换到深色模式">
+            <svg class="icon icon--sun" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42" />
+            </svg>
+            <svg class="icon icon--moon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20.6 14.1A8.6 8.6 0 0 1 9.9 3.4 8.6 8.6 0 1 0 20.6 14.1Z" />
+            </svg>
+          </button>
+        </header>
+
+        <section class="sidebar__intro" aria-labelledby="sidebar-heading">
+          <p class="eyebrow">今日 · 拾光</p>
+          <h2 id="sidebar-heading">不追赶，<br />只把今天安放好。</h2>
+          <p class="sidebar__lead">把散落的小事收进清单，给重要的事留一点光。</p>
+        </section>
+
+        <section class="progress-card" aria-labelledby="progress-title">
+          <div class="progress-ring" id="progress-ring" style="--progress: 0%" role="img" aria-label="清单完成度 0%">
+            <div class="progress-ring__inner">
+              <strong id="progress-value">0%</strong>
+              <span>已完成</span>
+            </div>
+          </div>
+          <div class="progress-meta">
+            <p class="eyebrow" id="progress-title">清单进度</p>
+            <p class="progress-copy" id="progress-copy">今天从一件小事开始</p>
+          </div>
+        </section>
+
+        <dl class="stats-grid">
+          <div class="stat">
+            <dt>未完成</dt>
+            <dd id="stat-active">0</dd>
+          </div>
+          <div class="stat">
+            <dt>今日待办</dt>
+            <dd id="stat-due-today">0</dd>
+          </div>
+          <div class="stat" id="overdue-stat">
+            <dt>已逾期</dt>
+            <dd id="stat-overdue">0</dd>
+          </div>
+        </dl>
+
+        <blockquote class="sidebar__quote">
+          <p id="sidebar-quote">完成一件，就离从容近一步。</p>
+        </blockquote>
+
+        <footer class="sidebar__footer">
+          <span class="storage-dot" aria-hidden="true"></span>
+          <span id="storage-note">所有数据只保存在本机浏览器</span>
+        </footer>
+      </aside>
+
+      <main class="workspace">
+        <header class="topbar">
+          <div class="topbar__heading">
+            <p class="eyebrow" id="greeting">下午好</p>
+            <h1>把今天，<em>安放好。</em></h1>
+            <p class="date-line">
+              <time id="today-date"></time>
+              <span class="date-line__dot" aria-hidden="true">·</span>
+              <span id="day-summary"></span>
+            </p>
+          </div>
+
+          <div class="search-box">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="11" cy="11" r="6.5" />
+              <path d="m16 16 4.5 4.5" />
+            </svg>
+            <label class="sr-only" for="search-input">搜索任务</label>
+            <input
+              id="search-input"
+              type="search"
+              placeholder="搜索标题或备注"
+              autocomplete="off"
+              spellcheck="false"
+            />
+            <button class="search-clear" id="search-clear" type="button" aria-label="清除搜索" hidden>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 6 12 12M18 6 6 18" />
+              </svg>
+            </button>
+            <kbd class="search-kbd">/</kbd>
+          </div>
+        </header>
+
+        <form class="composer" id="composer" novalidate>
+          <div class="composer__main">
+            <span class="composer__plus" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24">
+                <path d="M12 5v14M5 12h14" />
+              </svg>
+            </span>
+            <label class="sr-only" for="title-input">新任务标题</label>
+            <input
+              id="title-input"
+              name="title"
+              type="text"
+              maxlength="120"
+              placeholder="写下一件想完成的小事……"
+              autocomplete="off"
+              aria-required="true"
+              aria-describedby="composer-error"
+            />
+            <button class="button button--primary" type="submit">添加</button>
+          </div>
+          <div class="composer__meta">
+            <div class="field-inline">
+              <label for="priority-input">优先级</label>
+              <select id="priority-input" name="priority">
+                <option value="high">高</option>
+                <option value="medium" selected>中</option>
+                <option value="low">低</option>
+              </select>
+            </div>
+            <div class="field-inline field-inline--date">
+              <label for="due-input">截止</label>
+              <input id="due-input" name="dueDate" type="date" />
+              <div class="date-chips" aria-label="快捷设置截止日期">
+                <button type="button" data-quick-date="today">今天</button>
+                <button type="button" data-quick-date="tomorrow">明天</button>
+              </div>
+            </div>
+            <p class="composer__error" id="composer-error" role="alert" hidden></p>
+            <span class="composer__hint">按 <kbd>Enter</kbd> 添加</span>
+          </div>
+        </form>
+
+        <section class="tasks" aria-labelledby="tasks-heading">
+          <div class="tasks__toolbar">
+            <div class="filters" id="filter-tabs" role="group" aria-label="任务筛选">
+              <button class="filter" type="button" data-filter="all" aria-pressed="true">
+                全部<span class="filter__count" data-filter-count="all">0</span>
+              </button>
+              <button class="filter" type="button" data-filter="today" aria-pressed="false">
+                今天<span class="filter__count" data-filter-count="today">0</span>
+              </button>
+              <button class="filter" type="button" data-filter="active" aria-pressed="false">
+                待完成<span class="filter__count" data-filter-count="active">0</span>
+              </button>
+              <button class="filter" type="button" data-filter="completed" aria-pressed="false">
+                已完成<span class="filter__count" data-filter-count="completed">0</span>
+              </button>
+            </div>
+            <div class="sort-box">
+              <label for="sort-select">排序</label>
+              <select id="sort-select">
+                <option value="smart">智能排序</option>
+                <option value="dueDate">按截止日期</option>
+                <option value="priority">按优先级</option>
+                <option value="createdAt">最近创建</option>
+              </select>
+            </div>
+          </div>
+
+          <h2 class="sr-only" id="tasks-heading">任务列表</h2>
+          <p class="sr-only" id="result-summary" aria-live="polite"></p>
+
+          <ul class="task-list" id="task-list" aria-label="任务列表"></ul>
+
+          <div class="empty-state" id="empty-state" hidden>
+            <svg class="empty-state__art" viewBox="0 0 140 120" aria-hidden="true">
+              <circle cx="104" cy="30" r="16" class="empty-sun" />
+              <path d="M32 93h78" class="empty-ground" />
+              <rect x="34" y="39" width="66" height="48" rx="12" class="empty-paper" />
+              <path d="M48 55h38M48 67h24" class="empty-lines" />
+              <path d="M92 66c7-8 16-8 21-1" class="empty-leaf" />
+            </svg>
+            <h3 id="empty-title">清单还是空的</h3>
+            <p id="empty-copy">写下第一件想完成的小事，按 N 快速开始。</p>
+            <button class="button button--text" id="empty-action" type="button">写下第一件</button>
+          </div>
+        </section>
+
+        <footer class="workspace-footer">
+          <p><span class="footer-dot" aria-hidden="true"></span> 本地优先 · 无账号 · 不联网</p>
+          <p class="workspace-footer__keys"><kbd>N</kbd> 新建任务 <span aria-hidden="true">/</span> <kbd>/</kbd> 搜索</p>
+        </footer>
+      </main>
+    </div>
+
+    <dialog class="dialog" id="edit-dialog" aria-labelledby="edit-dialog-title">
+      <form class="dialog__form" id="edit-form" novalidate>
+        <header class="dialog__header">
+          <div>
+            <p class="eyebrow">Edit task</p>
+            <h2 id="edit-dialog-title">把这件事，重新写清楚。</h2>
+          </div>
+          <button class="icon-button dialog__close" id="edit-close" type="button" aria-label="关闭编辑窗口">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m6 6 12 12M18 6 6 18" />
+            </svg>
+          </button>
+        </header>
+
+        <div class="form-field">
+          <label for="edit-title">任务标题</label>
+          <input id="edit-title" name="title" type="text" maxlength="120" autocomplete="off" required />
+        </div>
+
+        <div class="form-field">
+          <label for="edit-notes">备注 <span>可选</span></label>
+          <textarea
+            id="edit-notes"
+            name="notes"
+            rows="4"
+            maxlength="600"
+            placeholder="补充背景、下一步，或者一句提醒自己的话。"
+          ></textarea>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="edit-priority">优先级</label>
+            <select id="edit-priority" name="priority">
+              <option value="high">高</option>
+              <option value="medium">中</option>
+              <option value="low">低</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="edit-due">截止日期</label>
+            <input id="edit-due" name="dueDate" type="date" />
+          </div>
+        </div>
+
+        <p class="form-error" id="edit-error" role="alert" hidden></p>
+
+        <footer class="dialog__footer">
+          <button class="button button--ghost" id="edit-cancel" type="button">取消</button>
+          <button class="button button--primary" type="submit">保存修改</button>
+        </footer>
+      </form>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden>
+      <span class="toast__message" id="toast-message"></span>
+      <button class="toast__action" id="toast-action" type="button" hidden>撤销</button>
+    </div>
+
+    <div class="sr-only" id="announcer" aria-live="polite"></div>
+
+    <noscript>
+      <p class="noscript">拾光清单需要启用 JavaScript 才能保存和整理任务。</p>
+    </noscript>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
