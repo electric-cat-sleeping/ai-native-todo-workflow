@@ -111,7 +111,10 @@ function generateId() {
 }
 
 function localDateKey(date) {
-  return date.toISOString().slice(0, 10);
+  const year = String(date.getFullYear()).padStart(4, '0');
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const day = String(date.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
 }
 
 function dateKeyFromUtcDate(date) {
@@ -167,7 +170,6 @@ export function formatDueLabel(dueDate, today = toLocalDateKey()) {
   if (difference < 0) return `已逾期 ${Math.abs(difference)} 天`;
   if (difference === 0) return '今天';
   if (difference === 1) return '明天';
-  if (difference === -1) return '昨天';
 
   const date = parseDateKey(dueDate);
   const todayDate = parseDateKey(today);
