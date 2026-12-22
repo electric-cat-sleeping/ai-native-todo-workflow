@@ -1,0 +1,63 @@
+name: 缺陷（Bug）
+description: 记录可复现的缺陷，并关联到契约或验收标准
+title: "fix: "
+labels:
+  - bug
+  - ai-assisted
+body:
+  - type: textarea
+    id: symptom
+    attributes:
+      label: 现象
+      description: 用户实际遇到什么问题？影响范围是什么？
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: 复现步骤
+      description: 尽量给出最小步骤、输入数据与环境。
+      placeholder: |
+        1. 打开 ...
+        2. 点击 ...
+        3. 看到 ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 期望与实际
+      description: 期望是什么？实际是什么？是否违反某个 Given-When-Then？
+      placeholder: |
+        **期望**：
+        **实际**：
+    validations:
+      required: true
+  - type: textarea
+    id: contract
+    attributes:
+      label: 关联契约 / 失败测试
+      description: 引用 Requirements、Issue、测试名称或提交。若是新场景，说明是否需要补契约。
+      placeholder: 例如：Requirements FR-07；`tests/todo.test.js` › uses local calendar dates...
+  - type: textarea
+    id: evidence
+    attributes:
+      label: 证据
+      description: 报错输出、截图、浏览器版本、localStorage 内容或最小复现仓库。
+      placeholder: 请勿粘贴 API Key、Token 或真实个人数据。
+  - type: textarea
+    id: environment
+    attributes:
+      label: 环境
+      placeholder: OS / Node / npm / 浏览器 / 应用版本
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: 提交前确认
+      options:
+        - label: 已确认不是浏览器扩展或测试脚本本身的问题
+          required: true
+        - label: 已检查是否存在可复用的失败测试
+          required: true
+        - label: 证据中不包含任何凭证或私人信息
+          required: true

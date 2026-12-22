@@ -8,7 +8,7 @@
 | --- | --- | --- | --- |
 | 需求与任务 | GitHub Issues + Labels | 承载背景、范围、Given-When-Then、审查点与关闭关系 | Issue #1–#5；PR 中的 `Closes #N` |
 | 编辑与开发 | VS Code | 代码、终端、任务、Git diff、PR 审查的统一入口 | `code --version`；`.vscode/` 配置 |
-| 版本控制 | Git + GitHub | 小步提交、特性分支、PR、合并记录 | `git log`、PR #1–#4 |
+| 版本控制 | Git + GitHub | 小步提交、特性分支、PR、合并记录 | `git log`、PR #6–#10 |
 | AI 编程助手 | Codex（VS Code 扩展 + CLI） | 读契约、提出计划、实现、补测试、解释风险 | 扩展 `openai.chatgpt`；`codex --version` |
 | 模型接入（指南路径） | I Code Easy + CC Switch | 获取/管理模型 API 凭证，并在 Codex 配置间切换 | 本机凭证库；不进入版本库 |
 | 运行时 | Node.js + npm | 开发服务器、构建、测试 | `.nvmrc`/`package.json` 的 `engines`；`node --version` |
@@ -147,7 +147,7 @@ Issue 契约
 
 - [x] VS Code 已安装，推荐扩展可在仓库中识别；
 - [x] Codex 扩展与 CLI 可用，登录状态已确认；
-- [x] GitHub Issues、分支、PR、Actions 均已使用；
+- [x] GitHub Issues、分支、PR、Actions 均已使用（Issues #1–#5、PR #6–#10）；
 - [x] Node 版本满足 `package.json` 的 `engines`；
 - [x] `.vscode` 提供测试/构建任务；
 - [x] 仓库与提交历史中没有密钥；

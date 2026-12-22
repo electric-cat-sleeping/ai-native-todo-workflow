@@ -66,7 +66,7 @@
 
 | 需求 | 验收重点 | 自动化测试 | 浏览器验收 |
 | --- | --- | --- | --- |
-| FR-01 创建任务 | 标题规范化、默认值、非法输入 | `todo.test.js` › createTodo 13 条 | 添加 + 空标题错误 |
+| FR-01 创建任务 | 标题规范化、默认值、非法输入 | `todo.test.js` › createTodo 12 条 | 添加 + 空标题错误 |
 | FR-02 完成切换 | `completed` / `completedAt` | `todo.test.js` › toggleTodo | 完成切换 + 统计 |
 | FR-03 编辑与删除 | 不可变更新、对话闭环、撤销 | `todo.test.js` › updateTodo | 对话框编辑 + 删除 Toast 撤销 |
 | FR-04 筛选与搜索 | 四种 status、关键词、优先级 | `todo.test.js` › filterTodos | 搜索、清除、筛选计数 |

@@ -1,0 +1,95 @@
+name: 功能 / 契约（Feature）
+description: 用 Given-When-Then 写下可执行、可证伪的需求契约
+title: "feat: "
+labels:
+  - enhancement
+  - contract
+  - ai-assisted
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **开工前先读**：[`prompt_contract.md`](https://github.com/electric-cat-sleeping/ai-native-todo-workflow/blob/main/prompt_contract.md) 与 [`AGENTS.md`](https://github.com/electric-cat-sleeping/ai-native-todo-workflow/blob/main/AGENTS.md)。
+
+        一个合格的 Issue 不是“帮我写个功能”，而是**人类验收 + AI 可执行 + 测试可证伪**的契约。
+  - type: textarea
+    id: background
+    attributes:
+      label: 背景与目标
+      description: 用户遇到什么问题？为什么需要做？不做会怎样？
+      placeholder: 用 2–4 句话说明价值与边界。
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: 范围
+      description: 明确 In scope / Out of scope，避免 AI 自行扩大范围。
+      value: |
+        **In scope**
+        -
+
+        **Out of scope**
+        -
+    validations:
+      required: true
+  - type: textarea
+    id: data-contract
+    attributes:
+      label: 数据与接口契约
+      description: 字段、类型、默认值、不变量、错误语义、持久化结构。
+      placeholder: 例如：Todo { id, title, priority, dueDate, completed, ... }
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: 验收标准（Given-When-Then）
+      description: 每条至少一个可观察的正常路径与一个边界/失败路径。
+      value: |
+        ### AC1
+
+        - **Given**
+          ...
+        - **When**
+          ...
+        - **Then**
+          ...
+    validations:
+      required: true
+  - type: textarea
+    id: quality
+    attributes:
+      label: 质量要求
+      description: 可访问性、响应式、隐私、安全、错误处理、性能等。
+      placeholder: 例如：键盘可操作；不引入第三方网络请求；所有用户文本转义。
+  - type: textarea
+    id: verification
+    attributes:
+      label: 验证方式
+      description: 测试文件、命令、需要人工检查的内容。
+      value: |
+        - 单元测试：
+        - 浏览器/视觉检查：
+        - 命令：`npm test` / `npm run build`
+    validations:
+      required: true
+  - type: textarea
+    id: review-points
+    attributes:
+      label: 人工审查点
+      description: AI 容易做错或需要产品判断的地方。
+      placeholder: 日期/时区、排序稳定性、文案、视觉方向、存储边界...
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: 开工前确认
+      options:
+        - label: 已阅读 prompt_contract.md 与 AGENTS.md
+          required: true
+        - label: 已确认需求边界与非目标
+          required: true
+        - label: 已列出至少一个边界或失败场景
+          required: true
+        - label: 已确认不需要提交任何 API Key 或真实个人数据
+          required: true
