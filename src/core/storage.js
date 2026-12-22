@@ -21,7 +21,7 @@ export function sanitizeTodo(raw, now = Date.now()) {
     const todo = createTodo(
       {
         title: raw.title,
-        notes: raw.notes,
+        notes: typeof raw.notes === 'string' ? raw.notes : '',
         priority: raw.priority,
         dueDate: raw.dueDate,
       },
