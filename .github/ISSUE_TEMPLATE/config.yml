@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: AI 协作契约（prompt_contract.md）
+    url: https://github.com/electric-cat-sleeping/ai-native-todo-workflow/blob/main/prompt_contract.md
+    about: 提交需求或让 AI 修改代码前，请先阅读全局协作规范。
+  - name: AI 原生工作流与需求追踪
+    url: https://github.com/electric-cat-sleeping/ai-native-todo-workflow/blob/main/docs/Workflow.md
+    about: 查看阶段划分、AI 与人的边界、质量门禁和失败回退方式。
