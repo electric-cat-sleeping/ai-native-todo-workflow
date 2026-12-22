@@ -1,0 +1,27 @@
+{
+  "files.encoding": "utf8",
+  "files.eol": "\n",
+  "files.insertFinalNewline": true,
+  "files.trimTrailingWhitespace": true,
+  "editor.tabSize": 2,
+  "editor.detectIndentation": false,
+  "editor.rulers": [100],
+  "search.exclude": {
+    "**/node_modules": true,
+    "**/dist": true,
+    "**/coverage": true
+  },
+  "files.exclude": {
+    "**/.git": true
+  },
+  "githubPullRequests.queries": [
+    {
+      "label": "Waiting For Review",
+      "query": "is:open is:pr review-requested:@me"
+    },
+    {
+      "label": "Assigned To Me",
+      "query": "is:open is:issue assigned:@me"
+    }
+  ]
+}

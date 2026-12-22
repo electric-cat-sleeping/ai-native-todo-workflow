@@ -1,0 +1,9 @@
+{
+  "recommendations": [
+    "openai.chatgpt",
+    "github.vscode-pull-request-github",
+    "github.vscode-github-actions",
+    "vitest.explorer",
+    "editorconfig.editorconfig"
+  ]
+}
