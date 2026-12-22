@@ -70,6 +70,7 @@ Tests       50 passed (50)
 - 运行：[CI run 51034802796](https://github.com/electric-cat-sleeping/ai-native-todo-workflow/actions/runs/51034802796)
 - 结果：`success`；耗时约 8 秒
 - 步骤：Checkout → Setup Node 22 → `npm ci` → `npm test` → `npm run build` → 全部成功
+- 文档 PR #10 运行：[51036343574](https://github.com/electric-cat-sleeping/ai-native-todo-workflow/actions/runs/51036343574)（`7374b7d`），同样 `success`
 
 本地构建输出（同一实现）：
 

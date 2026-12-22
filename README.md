@@ -214,7 +214,7 @@ docs: add AI-native workflow diagram and reflection
 - 工作流：[CI](https://github.com/electric-cat-sleeping/ai-native-todo-workflow/actions/workflows/ci.yml)
 - PR #9 运行：[51034802796](https://github.com/electric-cat-sleeping/ai-native-todo-workflow/actions/runs/51034802796)（`11a2c28`，success）
 - PR #9 更新后：[51035055640](https://github.com/electric-cat-sleeping/ai-native-todo-workflow/actions/runs/51035055640)（`1cc57c6`，success）
-- 文档 PR #10 的 Actions 运行：见 [Actions](https://github.com/electric-cat-sleeping/ai-native-todo-workflow/actions) 当前绿灯
+- 文档 PR #10 运行：[51036343574](https://github.com/electric-cat-sleeping/ai-native-todo-workflow/actions/runs/51036343574)（`7374b7d`，success）
 
 Node 22 上依次执行 `npm ci`、`npm test`、`npm run build`。
 

@@ -64,7 +64,7 @@ cce6557 feat: add deterministic demo dataset
 | --- | --- | --- | --- |
 | [51034802796](https://github.com/electric-cat-sleeping/ai-native-todo-workflow/actions/runs/51034802796) | PR #9 | `11a2c28` | success，约 8 秒 |
 | [51035055640](https://github.com/electric-cat-sleeping/ai-native-todo-workflow/actions/runs/51035055640) | PR #9 | `1cc57c6` | success，约 13 秒 |
-| 文档 PR #10 运行 | PR #10 | 文档提交 | 见 [Actions](https://github.com/electric-cat-sleeping/ai-native-todo-workflow/actions/workflows/ci.yml) 当前结果 |
+| [51036343574](https://github.com/electric-cat-sleeping/ai-native-todo-workflow/actions/runs/51036343574) | PR #10 | `7374b7d` | success |
 
 工作流每次执行：
 

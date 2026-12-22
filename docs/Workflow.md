@@ -127,7 +127,7 @@ VS Code 打开仓库
 | [#7](https://github.com/electric-cat-sleeping/ai-native-todo-workflow/pull/7) | 核心领域模型与日期契约 | #2 | 约 90% | 50 条本地单元测试通过 |
 | [#8](https://github.com/electric-cat-sleeping/ai-native-todo-workflow/pull/8) | 响应式界面与存储 | #3 | 约 88% | 31 项浏览器断言与四视口截图 |
 | [#9](https://github.com/electric-cat-sleeping/ai-native-todo-workflow/pull/9) | 单测与 GitHub Actions | #4 | 约 80% | 两次 Actions 运行均绿灯 |
-| 文档 PR | 工作流入库与反思 | #5 | 约 90% | 由 Actions 自动验证 |
+| [#10](https://github.com/electric-cat-sleeping/ai-native-todo-workflow/pull/10) | 工作流、契约、证据与反思 | #5 | 约 90% | Actions 绿灯（run 51036343574） |
 
 ### 3.5 测试与质量保障
 
